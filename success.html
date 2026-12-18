@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Оплата — T&T 26</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="success"><div class="eyebrow">ОПЛАТА</div><h1>Проверяем платёж</h1><p id="status">Подождите, Stripe подтверждает оплату, а Telegram готовит персональную ссылку.</p><a id="join" class="join" hidden target="_blank" rel="noreferrer">Перейти в Telegram →</a><a class="back" href="/">Вернуться на сайт</a></main>
+<script>
+const id = new URLSearchParams(location.search).get('session_id');
+const statusEl = document.getElementById('status'), join = document.getElementById('join');
+let tries = 0;
+async function check() {
+  if (!id) { statusEl.textContent = 'Не найден номер платежа. Если деньги списались, напишите в поддержку сайта.'; return; }
+  try {
+    const r = await fetch('/access/' + encodeURIComponent(id));
+    const d = await r.json();
+    if (d.ready) { statusEl.textContent = 'Оплата подтверждена! Ваша персональная ссылка готова.'; join.href = d.inviteUrl; join.hidden = false; return; }
+  } catch {}
+  if (++tries < 30) setTimeout(check, 2000);
+  else statusEl.textContent = 'Платёж ещё обрабатывается. Обновите страницу через минуту. Если ссылка не появилась, обратитесь в поддержку.';
+}
+check();
+</script></body></html>

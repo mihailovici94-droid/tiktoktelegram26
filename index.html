@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Закрытое сообщество Telegram и TikTok.">
+  <title>Telegram & TikTok 26 — закрытый клуб</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top"><div class="brand"><span class="dot"></span> T&T 26</div><span class="live">СООБЩЕСТВО В TELEGRAM</span></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">ЗАКРЫТЫЙ TELEGRAM-КАНАЛ</div>
+      <h1>Telegram <span>&</span><br>TikTok 26</h1>
+      <p class="lead">Получи доступ к закрытому каналу и материалам сообщества.</p>
+      <div class="stats">
+        <div><strong>€5</strong><small>разовый платёж</small></div>
+        <div><strong>1</strong><small>персональная ссылка</small></div>
+        <div><strong>24/7</strong><small>доступ после оплаты</small></div>
+      </div>
+    </section>
+    <section class="offer">
+      <div class="offer-head"><div><span class="tag">ДОСТУП В КЛУБ</span><h2>Закрытый канал</h2></div><div class="price">€5</div></div>
+      <p>Оплати доступ безопасно через Stripe. После подтверждения платежа сайт автоматически создаст персональную ссылку-приглашение в Telegram.</p>
+      <ul><li>Персональная ссылка для одного участника</li><li>Автоматическая выдача после подтверждения оплаты</li><li>Оплата картой и доступные способы Stripe</li></ul>
+      <button id="pay">Присоединиться за €5 <span>→</span></button>
+      <p class="fine">Разовый платёж. Не подписка. Доступ выдаётся после подтверждения платежа.</p>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+    <section class="notice"><strong>Важно</strong><p>Описание клуба, количество участников и результаты должны соответствовать реальности. Не размещайте обещания гарантированного заработка или вымышленные отзывы.</p></section>
+  </main>
+  <footer>© 2026 T&T 26 · <a href="https://t.me/tiktoktelegrammmmm" target="_blank" rel="noreferrer">Открыть Telegram</a></footer>
+  <script>
+    document.getElementById('pay').addEventListener('click', async () => {
+      const button = document.getElementById('pay');
+      const error = document.getElementById('error');
+      button.disabled = true; button.textContent = 'Переходим к оплате…'; error.textContent = '';
+      try {
+        const response = await fetch('/create-checkout-session', { method: 'POST' });
+        const data = await response.json();
+        if (!response.ok || !data.url) throw new Error(data.error || 'Ошибка оплаты');
+        location.href = data.url;
+      } catch (e) {
+        error.textContent = e.message;
+        button.disabled = false; button.textContent = 'Присоединиться за €5 →';
+      }
+    });
+  </script>
+</body></html>
